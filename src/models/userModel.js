@@ -58,6 +58,11 @@ const userSchema = new mongoose.Schema( //usuarios
       type: [contactSchema],
       default: [],
     },
+    role: {
+      type: String,
+      enum: ['customer', 'admin'],
+      default: 'customer', // everyone starts as a customer
+    },
   },
   {
     timestamps: true,

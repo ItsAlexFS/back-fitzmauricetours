@@ -6,20 +6,19 @@ import config from '../config/index.js'
 export const register = asyncHandler(async (req, res) => {
   const { name, email, password, phone, countryOfResidence } = req.body
 
-  // Check duplicate email
   const existingUser = await User.findOne({ email })
   if (existingUser) {
     res.status(400)
     throw new Error('An account with that email already exists')
   }
 
-  // Create user (password hashing happens in the model)
   const user = await User.create({
     name,
     email,
-    password,
+    password, 
     phone,
     countryOfResidence,
+    role: 'customer'
   })
 
   const token = jwt.sign(
@@ -42,7 +41,6 @@ export const register = asyncHandler(async (req, res) => {
 export const login = asyncHandler(async (req, res) => {
   const { email, password } = req.body
 
-  // Need +password because select:false in model
   const user = await User.findOne({ email }).select('+password')
   if (!user || !(await user.comparePassword(password))) {
     res.status(401)
@@ -66,7 +64,6 @@ export const login = asyncHandler(async (req, res) => {
 })
 
 export const getProfile = asyncHandler(async (req, res) => {
-  // req.user is attached by auth.middleware.js
   const user = await User.findById(req.user.id)
   if (!user) {
     res.status(404)
