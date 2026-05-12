@@ -4,7 +4,7 @@ const config = {
     env: process.env.NODE_ENV,
   },
   database: {
-    uri: process.env.MONGODB_URI,
+    uri: process.env.MONGO_URI,
   },
   auth: {
     jwtSecret: process.env.JWT_SECRET,

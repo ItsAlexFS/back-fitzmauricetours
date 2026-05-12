@@ -88,6 +88,15 @@ export const updateProfile = asyncHandler(async (req, res) => {
   res.status(200).json({ user })
 })
 
+export const getUsers = asyncHandler(async (req, res) => {
+  if (req.user.role !== 'admin') {
+    res.status(403)
+    throw new Error('Not authorized')
+  }
+  const users = await User.find({ role: 'customer' }).select('name email')
+  res.status(200).json({ users })
+})
+
 export const deleteAccount = asyncHandler(async (req, res) => {
   const user = await User.findByIdAndDelete(req.user.id)
 
